@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Symptom Checker · PLP22106</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ── GRID BACKGROUND ─────────────────────── -->
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- ── HEADER ─────────────────────────────── -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="logo-mark">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#028090"/>
+        <path d="M8 16C8 11.582 11.582 8 16 8s8 3.582 8 8-3.582 8-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="3" fill="#F5A623"/>
+        <path d="M16 8V6M16 26v-2M24 16h2M6 16H8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <span class="logo-text">SymptomAI</span>
+      <span class="logo-sub">PLP22106 · Ravensbourne University</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="api-badge" id="apiBadge">
+      <span class="badge-dot"></span>
+      <span id="badgeText">Connecting...</span>
+    </span>
+    <span class="team-tag">Atiqur · Abu Taher · Moajjem</span>
+  </div>
+</header>
+
+<!-- ── MAIN ────────────────────────────────── -->
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-pill">AI / NLP / ML</span>
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">NHS-aligned prototype</span>
+    </div>
+    <h1 class="hero-title">
+      Intelligent<br>
+      <em>Symptom Checker</em>
+    </h1>
+    <p class="hero-desc">
+      Type your symptoms in plain English. Our NLP pipeline extracts medical entities,
+      maps them to ICD-10 codes, and a machine learning classifier returns a ranked
+      diagnosis with risk triage — powered by SymptomAI.
+    </p>
+  </section>
+
+  <!-- Pipeline Indicator -->
+  <section class="pipeline-section">
+    <div class="pipeline">
+      <div class="pipe-step" id="pipe-1">
+        <div class="pipe-circle">
+          <span class="pipe-num">01</span>
+          <svg class="pipe-check" viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div class="pipe-spinner"><div class="spin-ring"></div></div>
+        </div>
+        <div class="pipe-label">User Input</div>
+      </div>
+      <div class="pipe-connector"></div>
+      <div class="pipe-step" id="pipe-2">
+        <div class="pipe-circle">
+          <span class="pipe-num">02</span>
+          <svg class="pipe-check" viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div class="pipe-spinner"><div class="spin-ring"></div></div>
+        </div>
+        <div class="pipe-label">NLP Processing</div>
+        <div class="pipe-sublabel">spaCy → ICD-10</div>
+      </div>
+      <div class="pipe-connector"></div>
+      <div class="pipe-step" id="pipe-3">
+        <div class="pipe-circle">
+          <span class="pipe-num">03</span>
+          <svg class="pipe-check" viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div class="pipe-spinner"><div class="spin-ring"></div></div>
+        </div>
+        <div class="pipe-label">ML Classifier</div>
+        <div class="pipe-sublabel">Random Forest</div>
+      </div>
+      <div class="pipe-connector"></div>
+      <div class="pipe-step" id="pipe-4">
+        <div class="pipe-circle">
+          <span class="pipe-num">04</span>
+          <svg class="pipe-check" viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div class="pipe-spinner"><div class="spin-ring"></div></div>
+        </div>
+        <div class="pipe-label">Risk Scoring</div>
+        <div class="pipe-sublabel">Triage level</div>
+      </div>
+      <div class="pipe-connector"></div>
+      <div class="pipe-step" id="pipe-5">
+        <div class="pipe-circle">
+          <span class="pipe-num">05</span>
+          <svg class="pipe-check" viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div class="pipe-spinner"><div class="spin-ring"></div></div>
+        </div>
+        <div class="pipe-label">Output</div>
+        <div class="pipe-sublabel">Report + GP flag</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Input Card -->
+  <section class="input-section">
+    <div class="input-card" id="inputCard">
+      <div class="input-card-header">
+        <div class="input-header-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <span>Describe your symptoms</span>
+      </div>
+
+      <textarea
+        id="symptomInput"
+        class="symptom-textarea"
+        placeholder='e.g. "I have a fever, dry cough, fatigue and lost my sense of taste since yesterday"'
+        rows="3"
+      ></textarea>
+
+      <div class="quick-symptoms">
+        <span class="quick-label">Quick select:</span>
+        <button class="q-chip" data-symptoms="fever, dry cough, fatigue, loss of taste">COVID-like</button>
+        <button class="q-chip" data-symptoms="chest pain, shortness of breath, sweating">Cardiac</button>
+        <button class="q-chip" data-symptoms="headache, stiff neck, light sensitivity, fever">Neurological</button>
+        <button class="q-chip" data-symptoms="runny nose, mild sore throat, sneezing">Mild cold</button>
+        <button class="q-chip" data-symptoms="abdominal pain, nausea, vomiting, diarrhoea">GI issues</button>
+      </div>
+
+      <div class="input-footer">
+        <div class="char-count"><span id="charCount">0</span> characters</div>
+        <button class="analyse-btn" id="analyseBtn">
+          <span class="btn-text">Analyse Symptoms</span>
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NLP Entities Panel -->
+  <section class="entities-section" id="entitiesSection" style="display:none">
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-icon teal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <span class="panel-title">NLP Entity Extraction</span>
+        <span class="panel-subtitle">spaCy → ICD-10 mapping</span>
+      </div>
+      <div class="entities-grid" id="entitiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Results Section -->
+  <section class="results-section" id="resultsSection" style="display:none">
+
+    <!-- Risk Banner -->
+    <div class="risk-banner" id="riskBanner">
+      <div class="risk-icon" id="riskIcon"></div>
+      <div class="risk-content">
+        <div class="risk-level-label">Risk Level</div>
+        <div class="risk-level-text" id="riskLevelText"></div>
+        <div class="risk-reasoning" id="riskReasoning"></div>
+      </div>
+      <div class="risk-action" id="riskAction"></div>
+    </div>
+
+    <!-- Conditions + Triage Row -->
+    <div class="results-grid">
+
+      <!-- Conditions Card -->
+      <div class="panel conditions-panel">
+        <div class="panel-header">
+          <div class="panel-icon amber">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          </div>
+          <span class="panel-title">Predicted Conditions</span>
+          <span class="panel-subtitle">ML classifier output</span>
+        </div>
+        <div id="conditionsList"></div>
+        <div class="model-tag" id="modelTag"></div>
+      </div>
+
+      <!-- Triage Card -->
+      <div class="panel triage-panel">
+        <div class="panel-header">
+          <div class="panel-icon red">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <span class="panel-title">Triage Guidance</span>
+          <span class="panel-subtitle">Next steps</span>
+        </div>
+        <div class="triage-advice" id="triageAdvice"></div>
+
+        <div class="triage-sub-header">Red flags — seek help if:</div>
+        <ul class="flag-list" id="flagList"></ul>
+
+        <div class="triage-sub-header">Self-care tips:</div>
+        <ul class="selfcare-list" id="selfCareList"></ul>
+      </div>
+
+    </div>
+
+    <!-- AI Explanation Panel -->
+    <div class="panel explanation-panel">
+      <div class="panel-header">
+        <div class="panel-icon purple">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <span class="panel-title">SymptomAI Clinical Explanation</span>
+        <span class="panel-subtitle">Powered by SymptomAI</span>
+        <button class="stream-btn" id="streamBtn">Generate explanation</button>
+      </div>
+      <div class="explanation-body" id="explanationBody">
+        <span class="explanation-placeholder">Click "Generate explanation" to get a detailed plain-English analysis from SymptomAI.</span>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>This is not a medical diagnosis. This prototype is an academic artefact (PLP22106). Always consult a qualified GP or healthcare professional.</span>
+    </div>
+
+    <!-- Reset -->
+    <div class="reset-row">
+      <button class="reset-btn" id="resetBtn">← Check different symptoms</button>
+    </div>
+
+  </section>
+
+  <!-- Error Panel -->
+  <div class="error-panel" id="errorPanel" style="display:none">
+    <div class="error-icon">⚠</div>
+    <div class="error-msg" id="errorMsg"></div>
+    <button class="reset-btn" onclick="resetAll()">Try again</button>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ──────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-left">
+    <span>SymptomAI · PLP22106 · Ravensbourne University London</span>
+  </div>
+  <div class="footer-right">
+    <span class="tech-pill">Python 3.11</span>
+    <span class="tech-pill">Flask</span>
+    <span class="tech-pill">spaCy NLP</span>
+    <span class="tech-pill">SymptomAI Engine</span>
+    <span class="tech-pill">ICD-10</span>
+  </div>
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
